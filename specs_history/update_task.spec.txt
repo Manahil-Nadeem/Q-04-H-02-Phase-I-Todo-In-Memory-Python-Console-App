@@ -1,0 +1,21 @@
+Feature: Update Task
+
+Scenario 1: Updating title only
+  Given I have an existing task
+  When I update only the title of the task
+  Then the title is updated while other fields remain unchanged
+
+Scenario 2: Updating description only
+  Given I have an existing task
+  When I update only the description of the task
+  Then the description is updated while other fields remain unchanged
+
+Scenario 3: Updating both fields
+  Given I have an existing task
+  When I update both the title and description of the task
+  Then both fields are updated correctly
+
+Scenario 4: Attempting update with invalid ID
+  Given I am using the todo app
+  When I attempt to update a task with an ID that doesn't exist
+  Then the app should show an appropriate error message

@@ -1,0 +1,11 @@
+Feature: Delete Task
+
+Scenario 1: Deleting an existing task
+  Given I have an existing task
+  When I delete the task by its ID
+  Then the task is removed from the task list
+
+Scenario 2: Attempting delete with invalid ID
+  Given I am using the todo app
+  When I attempt to delete a task with an ID that doesn't exist
+  Then the app should show an appropriate error message

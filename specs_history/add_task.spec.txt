@@ -1,0 +1,11 @@
+Feature: Add Task
+
+Scenario 1: Successfully adding a valid task
+  Given I am using the todo app
+  When I add a new task with title and description
+  Then the task is stored in memory and appears in the task list with "incomplete" status
+
+Scenario 2: Attempting to add task with empty title/description
+  Given I am using the todo app
+  When I attempt to add a task with an empty title
+  Then the app should show an appropriate error message and not add the task

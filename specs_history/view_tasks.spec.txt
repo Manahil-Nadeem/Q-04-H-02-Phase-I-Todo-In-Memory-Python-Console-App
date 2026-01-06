@@ -1,0 +1,16 @@
+Feature: View Tasks
+
+Scenario 1: No tasks yet
+  Given I am using the todo app
+  When I view the task list when no tasks exist
+  Then the app should display an appropriate message instead of an empty list
+
+Scenario 2: Viewing list with multiple tasks
+  Given I have added multiple tasks
+  When I view the task list
+  Then all tasks are displayed with their titles, descriptions, and status indicators
+
+Scenario 3: Status markers for complete/incomplete
+  Given I have tasks with different statuses
+  When I view the task list
+  Then each task should show its correct completion status (Complete/Incomplete)

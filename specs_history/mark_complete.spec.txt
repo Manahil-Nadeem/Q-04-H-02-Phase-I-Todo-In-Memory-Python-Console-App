@@ -1,0 +1,16 @@
+Feature: Mark Task Complete/Incomplete
+
+Scenario 1: Mark task complete
+  Given I have an incomplete task
+  When I mark it as complete
+  Then the task status changes to "complete" in the task list
+
+Scenario 2: Mark task incomplete
+  Given I have a complete task
+  When I mark it as incomplete
+  Then the task status changes to "incomplete" in the task list
+
+Scenario 3: Attempting to mark with invalid ID
+  Given I am using the todo app
+  When I attempt to mark a task with an ID that doesn't exist
+  Then the app should show an appropriate error message
